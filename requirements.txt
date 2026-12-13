@@ -8,3 +8,13 @@ streamlit
 jupyter
 ipykernel
 python-dotenv
+streamlit
+pandas
+numpy
+plotly
+sqlalchemy
+psycopg[binary]
+python-dotenv
+langchain
+langchain-core
+langchain-groq
