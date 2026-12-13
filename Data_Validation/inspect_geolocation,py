@@ -1,0 +1,84 @@
+
+import pandas as pd
+
+# Load Geolocation dataset
+df = pd.read_csv("data/raw/olist_geolocation_dataset.csv")
+
+# First 5 records
+print("\nFIRST 5 RECORDS")
+print(df.head())
+
+# Dataset shape
+print("\nDATASET SHAPE")
+print(df.shape)
+
+# Dataset information
+print("\nDATASET INFORMATION")
+df.info()
+
+# Missing values
+print("\nMISSING VALUES")
+print(df.isnull().sum())
+
+# Duplicate records
+print("\nDUPLICATE RECORDS")
+print(df.duplicated().sum())
+
+# Unique postal code prefixes
+print("\nUNIQUE ZIP CODES")
+print(df["geolocation_zip_code_prefix"].nunique())
+
+# Unique cities
+print("\nUNIQUE CITIES")
+print(df["geolocation_city"].nunique())
+
+# Unique states
+print("\nUNIQUE STATES")
+print(df["geolocation_state"].nunique())
+
+
+
+# 1. Calculate duplicate percentage
+
+duplicate_count = df.duplicated().sum()
+
+duplicate_percentage = (
+    duplicate_count / len(df)
+) * 100
+
+print("\nDUPLICATE ANALYSIS")
+
+print("Total Records:", len(df))
+print("Duplicate Records:", duplicate_count)
+
+print("Duplicate Percentage:",
+      round(duplicate_percentage, 2), "%")
+
+
+# 2. Display duplicate records
+
+print("\nSAMPLE DUPLICATE RECORDS")
+
+duplicates = df[df.duplicated(keep=False)]
+
+print(duplicates.head(10))
+
+
+# 3. Check repeated ZIP prefixes
+
+print("\nREPEATED ZIP PREFIXES")
+
+zip_counts = df["geolocation_zip_code_prefix"].value_counts()
+
+print(zip_counts.head(10))
+
+
+# 4. Check unique coordinates
+
+print("\nUNIQUE COORDINATES")
+
+print(
+    df[["geolocation_lat", "geolocation_lng"]]
+    .drop_duplicates()
+    .shape
+)
